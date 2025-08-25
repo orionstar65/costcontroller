@@ -1,0 +1,32 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - infra.pryon.k8s
+  resources:
+  - scalepolicies
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - infra.pryon.k8s
+  resources:
+  - scalepolicies/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - infra.pryon.k8s
+  resources:
+  - scalepolicies/status
+  verbs:
+  - get
+  - patch
+  - update
