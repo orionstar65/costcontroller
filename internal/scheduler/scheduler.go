@@ -241,6 +241,7 @@ func (j *Job) scaleUp() {
 				log.Printf("failed to scale up statefulset %s: %v\n", key.Name, err)
 			}
 		default:
+			log.Printf("i shouldn't be here key: %s, kind: %s\n", key, cached.Kind)
 			return
 		}
 	}
@@ -310,6 +311,7 @@ func (j *Job) load() {
 		return
 	}
 
+	count := 0
 	j.replicaCache = make(map[types.NamespacedName]CachedReplica)
 	for k, v := range data {
 		parts := strings.Split(k, "/")
@@ -318,12 +320,14 @@ func (j *Job) load() {
 			continue
 		}
 
+		count++
 		j.replicaCache[types.NamespacedName{
 			Namespace: parts[0],
 			Name:      parts[1],
 		}] = v
 
 	}
+	log.Printf("found %d cached entries", count)
 }
 
 func getControllerNamespace() string {
